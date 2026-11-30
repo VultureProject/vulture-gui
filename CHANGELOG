@@ -6,7 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
-
+### Changed
+- [DEPENDENCIES]
+  - beautifulsoup 4.12.3 -> 4.15.0
+  - dnspython 2.9.0 -> 2.9.2
+  - pymongo 4.19.0 -> 4.20.3
+  - soupsieve 3.0.4 -> 4.1.5
+  - sqlparse 0.6.0 -> 0.6.1
 
 ## [2.36.5] - 2026-12-09
 ### Fixed
