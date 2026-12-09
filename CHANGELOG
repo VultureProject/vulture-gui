@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
+### Fixed
+- [PORTAL] [SETTINGS] Add missing 'serverMonitoringMode', 'connectTimeoutMS' and 'socketTimeoutMS' to portal's django settings
 
 
 ## [2.36.4] - 2026-11-27
