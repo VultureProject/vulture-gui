@@ -184,7 +184,7 @@ class MongoBase:
 
     def connect(self, node=None, primary=True, timeout_ms=5000):
         try:
-            args = settings.DATABASES['default']['CLIENT']
+            args = dict(settings.DATABASES['default']['CLIENT'])
             args['serverSelectionTimeoutMS'] = timeout_ms
 
             if node:
@@ -197,7 +197,10 @@ class MongoBase:
             else:
                 args['read_preference'] = ReadPreference.PRIMARY_PREFERRED
 
-            self.db = MongoClient(**args)
+            client = MongoClient(**args)
+            # Release the previous client (if any) before replacing it
+            self.close()
+            self.db = client
             # Execute a request to test connection (pymongo doesn't try connecting until a command is executed on client)
             self.db.admin.command('ping')
         except Exception as e:
@@ -205,6 +208,14 @@ class MongoBase:
             return False
 
         return True
+
+    def close(self):
+        if self.db is not None:
+            try:
+                self.db.close()
+            except Exception as e:
+                logger.error(f"close: Error while closing mongoDB connection: {str(e)}")
+            self.db = None
 
     def get_primary(self):
         try:
