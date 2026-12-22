@@ -55,8 +55,6 @@ ALLOWED_HOSTS = ["*"]
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_NAME = "csrftk"
 
-CONN_MAX_AGE = None
-
 INSTALLED_APPS = [
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -124,6 +122,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'djongo',
         'NAME': 'vulture',
+        'CONN_MAX_AGE': 3600,
         "CLIENT": {
             'host': env.str('MONGODB_HOST', HOSTNAME),
             'port': env.int('MONGODB_PORT', 9091),
