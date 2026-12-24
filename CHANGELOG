@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
+
+
+## [2.36.6] - 2026-12-24
 ### Changed
 - [DEPENDENCIES]
   - beautifulsoup 4.12.3 -> 4.15.0
@@ -17,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - [PORTAL] [GUI] [SETTINGS] Correctly set CONN_MAX_AGE to reuse MongoDB clients between requests, fixing the progressive memory increase of workers
 - [MONGODB] MongoBase no longer modifies django's shared database settings and closes its previous client on reconnection
+
 
 ## [2.36.5] - 2026-12-09
 ### Fixed
